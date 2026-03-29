@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cards</title>
+<style>
+body{text-align:center;font-family:Arial;}
+
+.card{
+width:60px;height:80px;
+background:white;
+border:1px solid black;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+margin:5px;
+cursor:grab;
+}
+
+.zone{
+width:200px;height:120px;
+border:2px dashed black;
+margin:20px auto;
+}
+</style>
+</head>
+<body>
+
+<h1>Drag Cards</h1>
+
+<div id="cards"></div>
+
+<div class="zone" id="dropZone">Drop Here</div>
+
+<button onclick="goBack()">Back</button>
+
+<script>
+let cards=["A","K","Q","J"];
+
+let dragItem=null;
+
+function load(){
+let area=document.getElementById("cards");
+area.innerHTML="";
+cards.forEach(c=>{
+let d=document.createElement("div");
+d.className="card";
+d.innerText=c;
+d.draggable=true;
+
+d.ondragstart=()=>dragItem=d;
+
+area.appendChild(d);
+});
+}
+
+let zone=document.getElementById("dropZone");
+
+zone.ondragover=(e)=>e.preventDefault();
+
+zone.ondrop=()=>{
+if(dragItem) zone.appendChild(dragItem);
+};
+
+function goBack(){
+window.location.href="index.html";
+}
+
+load();
+</script>
+
+</body>
+</html>

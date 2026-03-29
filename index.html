@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Adukundham</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1 class="title">Adukundham.com</h1>
+    <button class="profile-btn" onclick="toggleProfile()">👤</button>
+</header>
+
+<div id="profileBox" class="hidden">
+    <h3>Profile</h3>
+    <input id="name" placeholder="Name"><br>
+    <input id="age" placeholder="Age"><br>
+    <input id="gender" placeholder="Gender"><br>
+    <button onclick="saveProfile()">Save</button>
+</div>
+
+<div class="center">
+    <h2>Modes</h2>
+    <button class="big-btn" onclick="showSingle()">🎮 Single Player</button>
+    <button class="big-btn" onclick="showMulti()">👥 Multiplayer</button>
+</div>
+
+<div class="bottom" id="gameArea">
+    <h2>Select Mode</h2>
+</div>
+
+<footer>Created by Saipavan</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

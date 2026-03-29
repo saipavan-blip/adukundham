@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<style>
+body{text-align:center;font-family:Arial;}
+button{margin:10px;padding:10px;}
+</style>
+</head>
+<body>
+
+<h1>Quiz</h1>
+<h2 id="question"></h2>
+<div id="options"></div>
+<h2 id="score"></h2>
+
+<button onclick="restart()">Restart</button>
+<button onclick="goBack()">Back</button>
+
+<script>
+let q=[
+{q:"2+2?",a:["2","4","6"],c:1},
+{q:"Capital of India?",a:["Delhi","Mumbai"],c:0},
+{q:"5*6?",a:["30","20"],c:0},
+{q:"HTML stands for?",a:["Hyper Text Markup Language","HighText"],c:0},
+{q:"CSS used for?",a:["Styling","Logic"],c:0},
+{q:"JS is?",a:["Programming","Database"],c:0},
+{q:"10/2?",a:["5","2"],c:0},
+{q:"Sun is a?",a:["Star","Planet"],c:0},
+{q:"Binary of 2?",a:["10","11"],c:0},
+{q:"AI means?",a:["Artificial Intelligence","Auto Input"],c:0}
+];
+
+let i=0,score=0;
+
+function load(){
+if(i>=q.length){
+document.getElementById("question").innerText="Finished!";
+document.getElementById("score").innerText="Score: "+score;
+return;
+}
+
+let cur=q[i];
+document.getElementById("question").innerText=cur.q;
+
+let opt=document.getElementById("options");
+opt.innerHTML="";
+
+cur.a.forEach((o,idx)=>{
+let b=document.createElement("button");
+b.innerText=o;
+b.onclick=()=>check(idx);
+opt.appendChild(b);
+});
+}
+
+function check(ans){
+if(ans===q[i].c) score++;
+i++;
+load();
+}
+
+function restart(){
+i=0;score=0;
+document.getElementById("score").innerText="";
+load();
+}
+
+function goBack(){window.location.href="index.html";}
+
+load();
+</script>
+
+</body>
+</html>

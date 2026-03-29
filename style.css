@@ -1,0 +1,67 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 15px;
+    position: relative;
+}
+
+.title { font-size: 28px; }
+
+.profile-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    padding: 10px;
+    border-radius: 50%;
+}
+
+#profileBox {
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    background: white;
+    color: black;
+    padding: 10px;
+}
+
+.hidden { display: none; }
+
+.center {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.big-btn {
+    padding: 20px 40px;
+    font-size: 20px;
+    margin: 10px;
+}
+
+.bottom {
+    position: absolute;
+    bottom: 80px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.game-box {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+footer {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+}
